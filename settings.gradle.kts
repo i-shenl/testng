@@ -1,3 +1,14 @@
+gradle.beforeProject {
+    buildscript.configurations.configureEach {
+        resolutionStrategy.eachDependency {
+            if (requested.group == "org.ajoberstar.grgit") {
+                useVersion("4.1.1")
+                because("grgit 4.0.x was jcenter-only and is 404 everywhere; 4.1.1 is on Central (bazelbub source-build shim)")
+            }
+        }
+    }
+}
+
 pluginManagement {
     includeBuild("build-logic")
 }
